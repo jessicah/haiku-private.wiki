@@ -24,7 +24,7 @@ Options to go into target.txt:
 
 ## Building the Haiku Loader
 
-    git clone https://git.haiku-os.org/buildtools
+    git clone [https://git.haiku-os.org/buildtools]
     git clone https://git.haiku-os.org/haiku
     cd haiku
     ./configure --build-cross-tools x86_64 ../buildtools --use-gcc-pipe -j4
