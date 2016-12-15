@@ -22,9 +22,13 @@ Options to go into target.txt:
 - TARGET_ARCH = X64
 - TOOL_CHAIN_TAG = GCC5
 
+Further information:
+- <https://github.com/tianocore/edk2>
+- <https://github.com/tianocore/tianocore.github.io/wiki/Using-EDK-II-with-Native-GCC>
+
 ## Building the Haiku Loader
 
-    git clone [https://git.haiku-os.org/buildtools](https://git.haiku-os.org/buildtools)
+    git clone https://git.haiku-os.org/buildtools
     git clone https://git.haiku-os.org/haiku
     cd haiku
     ./configure --build-cross-tools x86_64 ../buildtools --use-gcc-pipe -j4
