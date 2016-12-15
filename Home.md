@@ -42,3 +42,9 @@ This assumes you've built an anyboot image, e.g. `jam -q -j4 @nightly-anyboot`.
 
     cd haiku/generated
     qemu-system-x86_64 -m 256 -vnc :0 -hda fat:objects/haiku/x86_64/release/system/boot/efi -cdrom haiku-nightly-anyboot.iso -bios OVMF.fd -net none -no-reboot -serial stdio
+
+## Other Notes
+
+The following gist fixes a couple issues with setting up the frame buffer, and lets you boot off a USB disk.
+
+https://gist.github.com/jessicah/6c993f46556048b44fd710cdbc81bd50
