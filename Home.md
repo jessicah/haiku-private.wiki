@@ -38,7 +38,7 @@ Further information:
 
 ## Testing with QEMU
 
-This assumes you've built an anyboot image, e.g. `jam -q -j4 @nightly-anyboot`.
+This assumes you've built an anyboot image, e.g. `jam -q -j4 @nightly-anyboot`. Support for other image types are not yet supported, nor other devices. If you'd like to use a USB disk, see the patch further down.
 
     cd haiku/generated
     qemu-system-x86_64 -m 256 -vnc :0 -hda fat:objects/haiku/x86_64/release/system/boot/efi -cdrom haiku-nightly-anyboot.iso -bios OVMF.fd -net none -no-reboot -serial stdio
