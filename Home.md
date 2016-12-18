@@ -47,4 +47,4 @@ This assumes you've built an anyboot image, e.g. `jam -q -j4 @nightly-anyboot`.
 
 The following gist fixes a couple issues with setting up the frame buffer, and lets you boot off a USB disk: <https://gist.github.com/jessicah/6c993f46556048b44fd710cdbc81bd50>
 
-And serial debugging: <https://gist.github.com/jessicah/fa26155c8e3236d9e4ede64f7105d90a>
+And serial debugging: <https://gist.github.com/jessicah/fa26155c8e3236d9e4ede64f7105d90a> (now in master)
