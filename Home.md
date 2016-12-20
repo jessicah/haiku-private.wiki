@@ -43,6 +43,24 @@ This assumes you've built an anyboot image, e.g. `jam -q -j4 @nightly-anyboot`. 
     cd haiku/generated
     qemu-system-x86_64 -m 256 -vnc :0 -hda fat:objects/haiku/x86_64/release/system/boot/efi -cdrom haiku-nightly-anyboot.iso -bios OVMF.fd -net none -no-reboot -serial stdio
 
+## Building a Bootable USB Disk
+
+First, you need to apply the `devices.cpp` portion of the patch listed in Other Notes. Probably the easiest approach is to boot a VM with QEMU and a raw disk image, and then `dd` it to your USB disk.
+
+    dd if=/dev/zero of=raw-disk-image bs=1M count=1000 # adjust count as necessary; this creates a 1GB image
+    qemu-system_x86_64 -m 512 -hda haiku-nightly.image -hdb raw-disk-image -hdc fat:objects/haiku/x86_64/release/system/boot/efi
+
+The following steps in Haiku should prepare the disk image for you:
+
+1. In DriveSetup, create a new GPT partitioning system
+2. Create two partitions, first is EFI System Data, second is BFS
+3. Format EFI with FAT File System, name efi, use defaults
+4. Format BFS, use defaults
+5. Mount all unmounted partitions
+6. Make EFI/BOOT on the EFI system partition (efi) and copy haiku_loader to EFI/BOOT and rename to BOOTX64.efi
+7. Run Installer, and install your running Haiku to the new BFS partition
+8. Shutdown, and your raw disk image should be complete!
+
 ## Other Notes
 
 The following gist fixes a couple issues with setting up the frame buffer, and lets you boot off a USB disk: <https://gist.github.com/jessicah/6c993f46556048b44fd710cdbc81bd50>
