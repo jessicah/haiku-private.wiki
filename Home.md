@@ -65,4 +65,6 @@ The following steps in Haiku should prepare the disk image for you:
 
 The following gist fixes a couple issues with setting up the frame buffer, and lets you boot off a USB disk: <https://gist.github.com/jessicah/6c993f46556048b44fd710cdbc81bd50>
 
+Note however, that only the devices.cpp part is needed, also at `gBootVolume.SetBool(BOOT_VOLUME_BOOTED_FROM_IMAGE, true);` this should also be set to false, which is missing in the patch. Probably easiest to just manually apply the changes to devices.cpp yourself.
+
 And serial debugging: <https://gist.github.com/jessicah/fa26155c8e3236d9e4ede64f7105d90a> (now in master)
